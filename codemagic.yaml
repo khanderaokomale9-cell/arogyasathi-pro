@@ -1,0 +1,19 @@
+workflows:
+  android-ios-build:
+    name: ArogyaSathi Pro Android & iOS
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+    scripts:
+      - name: Prepare Flutter project
+        script: |
+          flutter create --org com.arogyasathi --project-name arogyasathi_fitness .
+          flutter pub get
+      - name: Build Android APK
+        script: flutter build apk --release
+      - name: Build iOS (unsigned simulator/archive check)
+        script: flutter build ios --no-codesign
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+      - build/ios/iphoneos/*.app
